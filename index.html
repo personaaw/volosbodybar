@@ -396,7 +396,7 @@ Object.keys(P).forEach(function(k){var b=document.createElement("button");b.clas
 show("Волосся");
   function stat(){var h=0,m=0;new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){if(x.type==="hour")h=+x.value%24;if(x.type==="minute")m=+x.value});
     var t=h*60+m,o=t>=600&&t<1140;document.getElementById("st").classList.toggle("open",o);
-    document.getElementById("stt").textContent=o?"Зараз відкрито, працюємо до 19:00":(t<600?"Зараз закрито, відкриємось о 10:00":"Зараз закрито, відкриємось завтра о 10:00")}
+    document.getElementById("stt").textContent=o?"Зараз відкрито, працюємо з 10:00 до 19:00":(t<600?"Зараз закрито, відкриємось о 10:00":"Зараз закрито, відкриємось завтра о 10:00")}
   try{stat();setInterval(stat,60000)}catch(e){}
   var hd=document.getElementById("hd");
   function sc(){hd.classList.toggle("s",scrollY>20)}sc();addEventListener("scroll",sc,{passive:true});

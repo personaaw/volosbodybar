@@ -35,6 +35,9 @@ section{padding:clamp(72px,10vw,130px) 0}
 .lead{color:var(--muted);max-width:56ch;margin-top:18px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a,button,.btn,.tab,.burger,.brand,.card .ph,.gal .ph{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.brand img,.orb img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+::selection{background:var(--rose);color:var(--ink)}
 
 /* header */
 header{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
@@ -168,8 +171,6 @@ footer{background:var(--ink);color:#E5C8BE;padding:0 0 40px;font-size:.9rem}
 footer .wrap{border-top:1px solid rgba(255,241,234,.18);padding-top:28px;display:flex;flex-wrap:wrap;gap:16px 34px;justify-content:space-between}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 
-.call{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--ink);color:#FFF8F4;display:none;place-items:center;z-index:60;box-shadow:0 0 0 0 rgba(184,104,111,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(184,104,111,0)}100%{box-shadow:0 0 0 0 rgba(184,104,111,0)}}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -188,7 +189,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   nav ul{flex-direction:column;text-align:center;gap:14px}
   nav a{font:italic 500 2.2rem "Cormorant Garamond",serif}
   header .btn.top{min-height:42px;padding:0 16px;font-size:.88rem;margin-left:auto;margin-right:6px}
-  .call{display:grid}
 }
 @media(max-width:560px){.card{grid-column:span 6}.perks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step::after{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1,.hero .lead,.hero .acts,.hero .proof{opacity:1;transform:none}.stars svg{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -346,7 +346,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <footer><div class="wrap"><span>Volos.Body.Bar, салон краси, Полтава</span><span><a href="#services">Послуги</a> &nbsp; <a href="#reviews">Відгуки</a> &nbsp; <a href="#contacts">Контакти</a></span><span>&copy; <span id="yr"></span> Усі права захищено</span></div></footer>
 
-<a class="call" href="tel:+380956956913" aria-label="Зателефонувати в салон"><svg class="i"><use href="#phone"/></svg></a>
 <div class="lb" id="lb" role="dialog" aria-label="Перегляд фото"><button id="lbx" aria-label="Закрити"><svg class="i"><use href="#x"/></svg></button><img alt=""></div>
 
 <script>

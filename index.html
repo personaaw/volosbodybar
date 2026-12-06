@@ -35,6 +35,9 @@ section{padding:clamp(72px,10vw,130px) 0}
 .lead{color:var(--muted);max-width:56ch;margin-top:18px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a,button,.btn,.tab,.burger,.brand,.card .ph,.gal .ph{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.brand img,.orb img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+::selection{background:var(--rose);color:var(--ink)}
 
 /* header */
 header{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
@@ -103,6 +106,11 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .price{font-size:.88rem;color:var(--accent);font-weight:600}
 
 @media(max-width:440px){.bn{display:none}}
+.st .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none;position:relative;margin:0 6px 0 6px}
+.st.open .dot{background:#4F9D6E}
+.st.open .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#4F9D6E;animation:ping 2s ease-out infinite}
+@keyframes ping{to{transform:scale(2.8);opacity:0}}
+.proof .st b{font-weight:500;color:var(--ink)}
 /* prices */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
 .tab{min-height:46px;padding:0 22px;border-radius:99px;border:1px solid rgba(79,48,41,.25);background:transparent;color:var(--ink);font:500 .95rem Manrope,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
@@ -168,8 +176,6 @@ footer{background:var(--ink);color:#E5C8BE;padding:0 0 40px;font-size:.9rem}
 footer .wrap{border-top:1px solid rgba(255,241,234,.18);padding-top:28px;display:flex;flex-wrap:wrap;gap:16px 34px;justify-content:space-between}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 
-.call{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--ink);color:#FFF8F4;display:none;place-items:center;z-index:60;box-shadow:0 0 0 0 rgba(184,104,111,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(184,104,111,0)}100%{box-shadow:0 0 0 0 rgba(184,104,111,0)}}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -188,7 +194,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   nav ul{flex-direction:column;text-align:center;gap:14px}
   nav a{font:italic 500 2.2rem "Cormorant Garamond",serif}
   header .btn.top{min-height:42px;padding:0 16px;font-size:.88rem;margin-left:auto;margin-right:6px}
-  .call{display:grid}
 }
 @media(max-width:560px){.card{grid-column:span 6}.perks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step::after{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1,.hero .lead,.hero .acts,.hero .proof{opacity:1;transform:none}.stars svg{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -238,7 +243,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
       <div class="proof">
         <span><svg class="i"><use href="#star"/></svg>5,0 на Google Картах</span>
-        <span><svg class="i"><use href="#clock"/></svg>Щодня 10:00-19:00</span>
+        <span class="st" id="st" role="status"><i class="dot"></i><b id="stt">Щодня 10:00-19:00</b></span>
         <span><svg class="i"><use href="#pin"/></svg>Полтава, Мазепи 23</span>
       </div>
     </div>
@@ -346,7 +351,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <footer><div class="wrap"><span>Volos.Body.Bar, салон краси, Полтава</span><span><a href="#services">Послуги</a> &nbsp; <a href="#reviews">Відгуки</a> &nbsp; <a href="#contacts">Контакти</a></span><span>&copy; <span id="yr"></span> Усі права захищено</span></div></footer>
 
-<a class="call" href="tel:+380956956913" aria-label="Зателефонувати в салон"><svg class="i"><use href="#phone"/></svg></a>
 <div class="lb" id="lb" role="dialog" aria-label="Перегляд фото"><button id="lbx" aria-label="Закрити"><svg class="i"><use href="#x"/></svg></button><img alt=""></div>
 
 <script>
@@ -390,6 +394,10 @@ function show(k){[].forEach.call(tb.children,function(b){b.setAttribute("aria-se
   pl.classList.remove("sw");void pl.offsetWidth;pl.classList.add("sw")}
 Object.keys(P).forEach(function(k){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.textContent=k;b.onclick=function(){show(k)};tb.appendChild(b)});
 show("Волосся");
+  function stat(){var h=0,m=0;new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){if(x.type==="hour")h=+x.value%24;if(x.type==="minute")m=+x.value});
+    var t=h*60+m,o=t>=600&&t<1140;document.getElementById("st").classList.toggle("open",o);
+    document.getElementById("stt").textContent=o?"Зараз відкрито, працюємо до 19:00":(t<600?"Зараз закрито, відкриємось о 10:00":"Зараз закрито, відкриємось завтра о 10:00")}
+  try{stat();setInterval(stat,60000)}catch(e){}
   var hd=document.getElementById("hd");
   function sc(){hd.classList.toggle("s",scrollY>20)}sc();addEventListener("scroll",sc,{passive:true});
   var nav=document.getElementById("nav"),bg=document.getElementById("bg");
